@@ -320,7 +320,10 @@ nav .dir{height:auto;gap:8px}
 .cl a,.cl button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:0 18px;border-radius:16px;background:var(--bg);text-decoration:none;font:500 15px Inter,sans-serif;color:var(--ink);border:0;cursor:pointer;text-align:left}
 .cl span{color:var(--soft);font-size:14px;overflow-wrap:anywhere;text-align:right}
 footer{padding:28px 0 40px;color:var(--soft);font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.vb{height:20px;border-radius:4px}
+.vpill{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-radius:999px;background:linear-gradient(135deg,var(--lilac),var(--sky));color:var(--ink);font-weight:500;font-size:14px}
+.vpill .dot{margin:0}
+.vclip{display:inline-flex;border-radius:999px;overflow:hidden;background:#2b2840;padding:2px 8px}
+.vclip img{height:20px;display:block;margin-left:-6px}
 @media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band wrap" id="contact" style="padding-top:0">
@@ -333,7 +336,7 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:14px;display:flex;flex-wr
       <a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1whoLdVpB-k-pdBFm-AJzHV110hmLSqyQ/view?usp=sharing">Resume <span>PDF on Google Drive</span></a>
     </div>
   </div>
-  <footer>Pavan Kalyan Kambala · Atlanta, GA<span id="visits" hidden> · <b id="vcount"></b> visits</span><img id="vbadge" class="vb" alt="visit counter" src="https://hits.sh/pavankalyan48.github.io.svg?label=visits&amp;color=7aa7ff&amp;labelColor=2b2840&amp;style=flat-square" onerror="this.remove()"></footer>
+  <footer>Pavan Kalyan Kambala · Atlanta, GA<span id="visits" hidden> · <b id="vcount"></b> visits</span><span class="vpill" id="vbadge"><b class="dot"></b>Visitors<span class="vclip"><img alt="visit count" src="https://hits.sh/pavankalyan48.github.io.svg?label=%20&amp;color=2b2840&amp;labelColor=2b2840&amp;style=flat-square" onerror="this.closest('.vpill').remove()"></span></span></footer>
 </section>
 
 <script>
