@@ -319,7 +319,8 @@ nav .dir{height:auto;gap:8px}
 .cl{display:grid;gap:10px}
 .cl a,.cl button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:0 18px;border-radius:16px;background:var(--bg);text-decoration:none;font:500 15px Inter,sans-serif;color:var(--ink);border:0;cursor:pointer;text-align:left}
 .cl span{color:var(--soft);font-size:14px;overflow-wrap:anywhere;text-align:right}
-footer{padding:28px 0 40px;color:var(--soft);font-size:14px}
+footer{padding:28px 0 40px;color:var(--soft);font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.vb{height:20px;border-radius:4px}
 @media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band wrap" id="contact" style="padding-top:0">
@@ -332,7 +333,7 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:14px}
       <a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1whoLdVpB-k-pdBFm-AJzHV110hmLSqyQ/view?usp=sharing">Resume <span>PDF on Google Drive</span></a>
     </div>
   </div>
-  <footer>Pavan Kalyan Kambala · Atlanta, GA<span id="visits" hidden> · <b id="vcount"></b> visits</span></footer>
+  <footer>Pavan Kalyan Kambala · Atlanta, GA<span id="visits" hidden> · <b id="vcount"></b> visits</span><img id="vbadge" class="vb" alt="visit counter" src="https://hits.sh/pavankalyan48.github.io.svg?label=visits&amp;color=7aa7ff&amp;labelColor=2b2840&amp;style=flat-square" onerror="this.remove()"></footer>
 </section>
 
 <script>
@@ -441,7 +442,7 @@ let inRes=false;const resEl=document.querySelector("#results");
 function regrow(){bars.forEach(b=>{if(b.classList.contains("b"))b.style.width="0%";else b.style.left="0%"});document.querySelectorAll(".dn circle[data-len]").forEach(c=>c.setAttribute("stroke-dasharray","0 "+c.dataset.c));setTimeout(()=>play(resEl),450)}
 if(!still&&"IntersectionObserver" in window){new IntersectionObserver(es=>es.forEach(e=>inRes=e.isIntersecting),{threshold:.15}).observe(resEl);setInterval(()=>{if(inRes)regrow()},6500)}
 
-fetch("https://api.counterapi.dev/v1/pavankalyan48-portfolio/visits/up").then(r=>r.ok?r.json():null).then(d=>{if(d&&typeof d.count==="number"){$("vcount").textContent=d.count.toLocaleString();$("visits").hidden=false}}).catch(()=>{});
+fetch("https://api.counterapi.dev/v1/pavankalyan48-portfolio/visits/up").then(r=>r.ok?r.json():null).then(d=>{if(d&&typeof d.count==="number"){$("vcount").textContent=d.count.toLocaleString();$("visits").hidden=false;const vb=$("vbadge");if(vb)vb.remove()}}).catch(()=>{});
 
 const dir=[...document.querySelectorAll("#dir a")];const secs=dir.map(a=>document.querySelector(a.getAttribute("href")));
 const io2=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);dir.forEach((a,j)=>a.classList.toggle("on",j===i));if(i>=0){const d=document.getElementById("dir"),x=dir[i];d.scrollTo({left:x.offsetLeft-d.clientWidth/2+x.clientWidth/2,behavior:"smooth"})}}}),{rootMargin:"-45% 0px -50% 0px"}):null;
