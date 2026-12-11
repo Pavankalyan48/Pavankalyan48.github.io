@@ -340,25 +340,6 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:14px}
       <a href="https://drive.google.com/file/d/1whoLdVpB-k-pdBFm-AJzHV110hmLSqyQ/view?usp=sharing">Resume <span>PDF on Google Drive</span></a>
     </div>
   </div>
-  <style>
-  .note-box{margin-top:16px;border-radius:24px;border:1px solid var(--line);padding:clamp(20px,3vw,28px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px}
-  .note-box h3{font-size:20px}.note-box p{color:var(--soft);margin:6px 0 0;font-size:15px}
-  .note-box form{display:grid;gap:10px}
-  .note-box input,.note-box textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
-  .note-box textarea{min-height:96px;resize:vertical}
-  .note-box input:focus-visible,.note-box textarea:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
-  .note-box .row2{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-  #nstat{font-size:14px;color:var(--soft)}
-  @media(max-width:700px){.note-box{grid-template-columns:minmax(0,1fr)}}
-  </style>
-  <div class="note-box">
-    <div><h3>Leave a note</h3><p>Feedback on the site, a role you think fits, or just hi. Write it here, copy it, and send it to me by email or LinkedIn.</p></div>
-    <form id="nform">
-      <input id="nname" placeholder="Your name (optional)" autocomplete="name">
-      <textarea id="ntext" placeholder="Your suggestion or message" required></textarea>
-      <div class="row2"><button class="btn" type="submit">Copy my note</button><span id="nstat">Send to ipavankalyan84@gmail.com</span></div>
-    </form>
-  </div>
   <footer>Pavan Kalyan Kambala · Atlanta, GA<span id="visits" hidden> · <b id="vcount"></b> visits</span></footer>
 </section>
 
@@ -428,7 +409,6 @@ $("skgrid").innerHTML=SK.map(([h,a])=>`<div class="sk"><h3>${h}</h3><div>${a.map
 
 $("copy").addEventListener("click",async()=>{const m=$("mail"),t=m.textContent;try{await navigator.clipboard.writeText(t);m.textContent="Copied ✓";setTimeout(()=>m.textContent=t,1500)}catch(e){}});
 setTimeout(()=>run("rename"),900);
-$("nform").addEventListener("submit",async e=>{e.preventDefault();const t=$("ntext").value.trim();if(!t){$("ntext").focus();return}const n=$("nname").value.trim();const body=(n?"From "+n+":\n":"")+t;try{await navigator.clipboard.writeText(body);$("nstat").textContent="Copied. Paste it into an email to ipavankalyan84@gmail.com or a LinkedIn message."}catch(err){$("nstat").textContent="Select your note and copy it, then send it to ipavankalyan84@gmail.com."}});
 
 const MP=[["Aug – Nov 2023","Scalable Data Pipeline for E-commerce Analytics","End-to-end pipeline built with Python, Spark, Azure Data Factory and Snowflake.",["Spark","Azure Data Factory","Snowflake"],"--sky"],
 ["Jan – Jun 2023","Retail Sales Data Warehouse and ETL Pipeline","PostgreSQL data warehouse that consolidates multi-source retail sales data.",["PostgreSQL","ETL","Data modeling"],"--mint"],
