@@ -226,23 +226,15 @@ nav .dir{height:auto;gap:8px}
         <div class="wstat"><b id="wst">Pipeline running</b><span id="wsub">orders, customers, products, payments</span></div></figure>
       <div class="cs">
         <h3>The problem</h3>
-        <p>Pipelines break for boring reasons: a renamed column, a new delimiter, a missing file. An engineer then spends an hour finding the cause. I wanted an agent that does the investigation, without ever letting AI change production on its own.</p>
-        <h3>Design choices</h3>
+        <p>Pipelines break for boring reasons, and finding the cause eats an engineer's hour. I wanted an agent to do the digging without ever changing production on its own.</p>
+        <h3>How it stays safe</h3>
         <ul>
-          <li><b>Read-only tools only.</b> The agent can list files, read headers, profile columns and read the pipeline contract, with a budget of 8 calls.</li>
-          <li><b>Fixes are config, not code.</b> A fix is one validated line in a source overrides file, scoped to that input feed.</li>
-          <li><b>A policy guard first.</b> Loosening the quality gate, deleting data, secrets or self-granted access are blocked before a human sees them.</li>
-          <li><b>Two human checkpoints.</b> A named person approves, then reviews and merges the pull request. CI runs 164 tests before deploy.</li>
-          <li><b>Everything is logged</b> to an append-only Delta audit table and an AI/BI dashboard.</li>
+          <li><b>Read-only tools</b>, max 8 calls per diagnosis.</li>
+          <li><b>Config-only fixes</b>, checked by a policy guard.</li>
+          <li><b>Two human checkpoints</b>: approve, then merge. CI runs 164 tests.</li>
         </ul>
-        <h3>The near miss</h3>
-        <div class="story"><p>The first "successful" repair said HEALED. It wasn't. The repair had rerun the job on clean default data, not the broken input that failed, so of course it passed.</p><p>I changed repairs to reuse the original run's exact inputs and to fail if anything differs. The real repair then loaded 99,441 orders from the broken file with 0 dropped.</p></div>
-        <p>Testing end to end also caught a repair call that needed the latest repair id, duplicate incidents from a task listed twice, and a guardrail that missed one phrasing of "keep bad rows".</p>
-        <h3>Results</h3>
-        <div class="kpis"><div><b>85 → 100%</b>root cause</div><div><b>65 → 97.5%</b>right fix</div><div><b>~9 s</b>per diagnosis</div><div><b>0</b>rows dropped</div></div>
-        <p>The biggest gain came from rewriting the pipeline's error messages to name the column and rule, not from a bigger model. Measured on my own 40-scenario test set.</p>
-        <h3>What's next</h3>
-        <p>A harder eval with failure types the agent has never seen, then streaming ingestion and a second, financial-fraud domain.</p>
+        <div class="story"><p><b>The near miss:</b> a repair said HEALED, but it had rerun on clean data. Now repairs reuse the exact failed inputs, and the real one loaded 99,441 orders with 0 dropped.</p></div>
+        <div class="kpis"><div><b>85 → 100%</b>root cause</div><div><b>65 → 97.5%</b>right fix</div><div><b>~9 s</b>per diagnosis</div></div>
       </div>
     </div>
   </div>
