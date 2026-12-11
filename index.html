@@ -194,8 +194,17 @@ nav .dir{height:auto;gap:8px}
 <style>
 .case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:start}
 .case figure{margin:0;position:sticky;top:140px}
-.case img{width:100%;height:auto;border-radius:22px;display:block;box-shadow:0 20px 50px -30px #0006}
-.case figcaption{font-size:13px;color:var(--soft);margin-top:10px}
+.win{background:#1c1b24;color:#e9e7f3;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px -34px #0008}
+.wbar{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid #2e2c3a;font-size:13px;color:#8d8a9e}
+.wbar i{width:10px;height:10px;border-radius:50%;background:#ff8a75}.wbar i:nth-child(2){background:#f2c14e}.wbar i:nth-child(3){background:#5fcfa4}.wbar span{margin-left:8px}
+.flow{list-style:none;margin:0;padding:18px 20px 6px;display:grid;gap:8px;position:relative}
+.flow li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;font-size:14px;color:#a9a6b8;transition:all .35s}
+.flow li b{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:600 11px Outfit,sans-serif;background:#2a2935;color:#e9e7f3;flex:none;transition:all .35s}
+.flow li.on{background:#2a2935;color:#fff}
+.flow li.on b{background:var(--c);color:#1c1b24;box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 25%,transparent)}
+.flow li.ok b{background:color-mix(in srgb,var(--c) 45%,#2a2935)}
+.wstat{margin:6px 20px 20px;padding:12px 14px;border-radius:12px;background:#24232f;display:grid;gap:2px}
+.wstat b{font:600 15px Outfit,sans-serif}.wstat span{font-size:13px;color:#8d8a9e}
 .cs h3{font-size:21px;margin:26px 0 8px}
 .cs h3:first-child{margin-top:0}
 .cs p{margin:0 0 10px}
@@ -212,7 +221,9 @@ nav .dir{height:auto;gap:8px}
     <h2>Case study: a pipeline that heals with a human in the loop</h2>
     <p class="lead" style="color:color-mix(in srgb,var(--ink) 72%,transparent)">How I built, tested and nearly fooled myself with the Self-Healing Data Platform Agent.</p>
     <div class="case">
-      <figure><img src="img/architecture.png" alt="Architecture: ADLS Gen2 feeds a PySpark ETL job; on failure an LLM agent with read-only tools proposes a fix; a policy guard blocks unsafe fixes; a human approves; the agent opens a GitHub PR; CI deploys; a repair run heals the job." loading="lazy"><figcaption>The full loop on Azure Databricks</figcaption></figure>
+      <figure class="win" aria-label="Animated self-healing loop"><div class="wbar"><i></i><i></i><i></i><span>self-healing loop</span></div>
+        <ol class="flow" id="flow"></ol>
+        <div class="wstat"><b id="wst">Pipeline running</b><span id="wsub">orders, customers, products, payments</span></div></figure>
       <div class="cs">
         <h3>The problem</h3>
         <p>Pipelines break for boring reasons: a renamed column, a new delimiter, a missing file. An engineer then spends an hour finding the cause. I wanted an agent that does the investigation, without ever letting AI change production on its own.</p>
@@ -348,7 +359,7 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:14px}
       <div class="row2"><button class="btn" type="submit">Copy my note</button><span id="nstat">Send to ipavankalyan84@gmail.com</span></div>
     </form>
   </div>
-  <footer>Pavan Kalyan Kambala · Atlanta, GA</footer>
+  <footer>Pavan Kalyan Kambala · Atlanta, GA<span id="visits" hidden> · <b id="vcount"></b> visits</span></footer>
 </section>
 
 <script>
@@ -440,6 +451,25 @@ function play(el){if(el.closest("#results")){bars.forEach(b=>{if(b.classList.con
 const io=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){play(e.target);io.unobserve(e.target)}}),{threshold:.25}):null;
 const watch=[document.querySelector("#results"),document.querySelector(".stats")];
 if(io&&!matchMedia("(prefers-reduced-motion: reduce)").matches)watch.forEach(w=>io.observe(w));else watch.forEach(play);
+
+const FL=[["SRC","Read files from ADLS","#9fc5ff","Pipeline running","orders, customers, products, payments"],
+["ETL","Job fails: column renamed","#ff9f8c","Job failed","SchemaDriftError on orders"],
+["AI","Agent investigates","#c9b8ff","Agent investigating","read-only tools, max 8 calls"],
+["G","Guard checks the fix","#f2c14e","Guardrail passed","fix is config only, nothing unsafe"],
+["YOU","Human approves","#ffd0a8","Waiting for approval","a named person signs off"],
+["PR","PR merged, CI deploys","#9fc5ff","Deploying","164 tests passed"],
+["OK","Repair run heals the job","#8be0b0","HEALED","99,441 orders loaded, 0 dropped"]];
+const flow=$("flow");flow.innerHTML=FL.map(f=>`<li style="--c:${f[2]}"><b>${f[0]}</b>${f[1]}</li>`).join("");
+const fli=[...flow.children];let fk=0;
+function fstep(){const k=Math.min(fk,FL.length-1);fli.forEach((l,i)=>{l.classList.toggle("on",i===fk);l.classList.toggle("ok",i<fk)});$("wst").textContent=FL[k][3];$("wsub").textContent=FL[k][4]}
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(still){fk=FL.length;fstep()}else{fstep();setInterval(()=>{fk=(fk+1)%(FL.length+2);fstep()},1400)}
+
+let inRes=false;const resEl=document.querySelector("#results");
+function regrow(){bars.forEach(b=>{if(b.classList.contains("b"))b.style.width="0%";else b.style.left="0%"});document.querySelectorAll(".dn circle[data-len]").forEach(c=>c.setAttribute("stroke-dasharray","0 "+c.dataset.c));setTimeout(()=>play(resEl),450)}
+if(!still&&"IntersectionObserver" in window){new IntersectionObserver(es=>es.forEach(e=>inRes=e.isIntersecting),{threshold:.15}).observe(resEl);setInterval(()=>{if(inRes)regrow()},6500)}
+
+fetch("https://api.counterapi.dev/v1/pavankalyan48-portfolio/visits/up").then(r=>r.ok?r.json():null).then(d=>{if(d&&typeof d.count==="number"){$("vcount").textContent=d.count.toLocaleString();$("visits").hidden=false}}).catch(()=>{});
 
 const dir=[...document.querySelectorAll("#dir a")];const secs=dir.map(a=>document.querySelector(a.getAttribute("href")));
 const io2=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);dir.forEach((a,j)=>a.classList.toggle("on",j===i));if(i>=0){const d=document.getElementById("dir"),x=dir[i];d.scrollTo({left:x.offsetLeft-d.clientWidth/2+x.clientWidth/2,behavior:"smooth"})}}}),{rootMargin:"-45% 0px -50% 0px"}):null;
