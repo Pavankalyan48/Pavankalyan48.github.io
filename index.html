@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pavan Kalyan Kambala</title>
+<meta name="claude:search" content="A personal portfolio site for a data engineer, in soft pastel colours with a minimalist layout. Visitors can break a simulated data pipeline and watch an AI agent diagnose and heal it, then browse experience, projects, animated accuracy charts and donut charts, skills and contact links. Also known as a developer portfolio or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday-personal: calm, confident, playful in one place only
+   IDEA a pipeline you can poke: the page behaves like a live data pipeline, stations in a row
+   PICTURE the "break my pipeline" demo: stations, a travelling token, an agent log, an approve button
+   COLOUR white / night ink ground; pastel fields peach, mint, sky, butter, lilac; ink accent
+   TYPE Outfit 600-700 display + Inter text
+   LAYOUT title across the top, demo full width beneath; phone stacks stations vertically */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13131a);--ink:light-dark(#1c1b24,#f1eff8);--soft:light-dark(#6b6878,#a9a6b8);--line:light-dark(#ecebf1,#2a2935);--card:light-dark(#faf9fc,#1b1a24);--peach:light-dark(#ffe3d6,#3a2a26);--mint:light-dark(#d6f5e6,#1f3329);--sky:light-dark(#dbeaff,#1f2a3c);--butter:light-dark(#fff3c4,#36311d);--lilac:light-dark(#ebe4ff,#2a2540);--acc:light-dark(#2b2840,#f1eff8);--ok:light-dark(#1f9d5c,#5fd896);--bad:light-dark(#e0533d,#ff8a75)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:124px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding-block:clamp(48px,7vw,96px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
+.lead{color:var(--soft);max-width:60ch;margin:0 0 32px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font:700 18px Outfit,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--peach),var(--lilac));display:grid;place-items:center;font:700 13px Outfit;font-style:normal}
+.solo{margin-left:auto;text-decoration:none;font-size:15px;padding:8px 16px;border-radius:999px;white-space:nowrap}
+nav .dir{height:auto;gap:8px}
+.dir{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.dir::-webkit-scrollbar{display:none}
+.dir a{flex:none;text-decoration:none;font-size:14px;font-weight:500;min-height:38px;display:flex;align-items:center;padding:0 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--soft);transition:all .2s}
+.dir a:hover,.dir a.on{background:var(--acc);color:var(--bg);border-color:transparent}
+.links a{text-decoration:none;color:var(--soft);font-size:15px;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.links a:hover{background:var(--card);color:var(--ink)}
+
+.hi{background:var(--acc);color:var(--bg)}
+.hi:hover{opacity:.9}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i>PK</i>Pavan Kambala</a>
+  <a class="hi solo" href="#contact">Say hi</a>
+</div>
+<div class="wrap dir" id="dir"><a href="#demo">Demo</a><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#case">Case study</a><a href="#more">More projects</a><a href="#results">Results</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{padding-top:clamp(40px,6vw,80px);padding-bottom:28px}
+.hero h1{font-size:clamp(34px,5vw,56px);max-width:19ch}
+.hero p{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:56ch;margin:18px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tags span{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.cv{font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px;background:var(--acc);color:var(--bg);text-decoration:none;display:inline-flex;align-items:center}
+.cv:hover{opacity:.9}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px;box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent)}
+</style>
+<header class="hero wrap" id="top">
+  <h1>I build data pipelines that catch their own failures, and AI agents that fix them.</h1>
+  <p>Data engineer in Atlanta. I run healthcare data platforms at CVS Health and build AI agents that diagnose failed jobs and propose fixes, with a human always in the loop.</p>
+  <div class="tags"><span><b class="dot"></b>Open to work</span><a class="cv" href="https://drive.google.com/file/d/1whoLdVpB-k-pdBFm-AJzHV110hmLSqyQ/view?usp=sharing">Download resume ↓</a></div>
+</header>
+
+<style>
+.demo{margin-top:8px;border-radius:28px;padding:clamp(18px,3vw,32px);background:linear-gradient(135deg,var(--sky),var(--lilac) 55%,var(--peach));}
+.dtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.dtop h3{font-size:22px}
+.dtop small{color:var(--soft);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);background:var(--bg);color:var(--ink);cursor:pointer;transition:transform .15s}
+.chip:hover{transform:translateY(-2px)}
+.chip:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chip.on{background:var(--acc);color:var(--bg);border-color:transparent}
+.board{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+.track{background:var(--bg);border-radius:20px;padding:22px 18px;position:relative}
+.stations{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;position:relative}
+.stations::before{content:"";position:absolute;left:7%;right:7%;top:23px;height:3px;background:var(--line);border-radius:3px}
+.st{text-align:center;position:relative;font-size:13px;color:var(--soft)}
+.st b{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 8px;border-radius:16px;background:var(--card);border:2px solid var(--line);font:600 15px Outfit;color:var(--ink);transition:all .3s;position:relative;z-index:1}
+.st.done b{background:var(--mint);border-color:var(--ok)}
+.st.now b{background:var(--butter);border-color:var(--ink);transform:scale(1.12)}
+.st.fail b{background:var(--peach);border-color:var(--bad)}
+.st.stop b{background:var(--peach);border-color:var(--bad)}
+.state{margin-top:22px;padding:16px 18px;border-radius:16px;background:var(--card);display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;min-height:76px}
+.state p{margin:0;font-weight:500}
+.state em{display:block;font-style:normal;color:var(--soft);font-size:14px;font-weight:400}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 20px;border-radius:12px;border:0;cursor:pointer;background:var(--acc);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn[hidden]{display:none}
+.log{background:#1c1b24;color:#e9e7f3;border-radius:20px;padding:18px;font:13.5px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:300px;max-height:340px;overflow:auto}
+.log div{opacity:0;animation:in .35s forwards;overflow-wrap:anywhere}
+.log .t{color:#9fc5ff}.log .e{color:#ff9f8c}.log .g{color:#8be0b0}.log .y{color:#ffe08a}.log .m{color:#8d8a9e}
+@keyframes in{to{opacity:1}}
+.note{font-size:13px;color:var(--soft);margin:14px 2px 0}
+@media(max-width:860px){.board{grid-template-columns:minmax(0,1fr)}.log{min-height:220px}}
+@media(max-width:560px){.stations{grid-template-columns:minmax(0,1fr);gap:10px}.stations::before{left:23px;right:auto;top:10px;bottom:10px;width:3px;height:auto}.st{display:flex;align-items:center;gap:14px;text-align:left;font-size:15px}.st b{margin:0;flex:none}}
+</style>
+<section class="wrap" id="demo">
+  <div class="demo">
+    <div class="dtop"><h3>Break my pipeline</h3><small>Pick a failure and watch the agent handle it</small></div>
+    <div class="chips" id="chips"></div>
+    <div class="board">
+      <div class="track">
+        <div class="stations" id="stations"></div>
+        <div class="state"><p id="msg">Pick a failure above to start.<em id="sub">The ETL job is healthy and loading orders.</em></p><div><button class="btn" id="approve" hidden>Approve fix</button> <button class="btn ghost" id="reset">Reset</button></div></div>
+      </div>
+      <div class="log" id="log" aria-live="polite"><div class="m">$ waiting for a failed run…</div></div>
+    </div>
+  </div>
+  <p class="note">A replay of how my Self-Healing Data Platform project behaves on Azure Databricks. Error text and steps follow the real agent; this page does not call it live.</p>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:40px}
+.stat{border-radius:20px;padding:22px}
+.stat b{display:block;font:700 clamp(30px,3.6vw,42px)/1 Outfit,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.stat span{color:var(--soft);font-size:14px}
+</style>
+<div class="wrap stats">
+  <div class="stat" style="background:var(--mint)"><b data-n="300" data-s="GB+">300GB+</b><span>healthcare data moved a day</span></div>
+  <div class="stat" style="background:var(--sky)"><b data-n="99" data-s="%">99%</b><span>pipeline SLA across 20+ Airflow DAGs</span></div>
+  <div class="stat" style="background:var(--butter)"><b data-n="100" data-s="%">100%</b><span>root causes found on 40 injected failures</span></div>
+  <div class="stat" style="background:var(--peach)"><b data-n="3.5" data-s="+ yrs" data-d="1">3.5+ yrs</b><span>building cloud data platforms</span></div>
+</div>
+
+<style>
+.tl{display:grid;gap:14px}
+.job{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px;padding:24px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.job .when{font:600 15px Outfit,sans-serif}
+.job .when span{display:block;color:var(--soft);font:400 14px Inter,sans-serif;margin-top:4px}
+.job h3{font-size:22px}
+.job .co{color:var(--soft);margin:2px 0 12px}
+.job ul{margin:0;padding-left:18px}
+.job li{margin:4px 0}
+@media(max-width:640px){.job{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style>
+<section class="band wrap" id="work">
+  <h2>Where I've worked</h2>
+  <p class="lead">Healthcare and financial data, from raw feeds to dashboards people trust.</p>
+  <div class="tl">
+    <article class="job"><div class="when">Jun 2025 – now<span>Atlanta, GA</span></div><div><h3>Data Engineer</h3><p class="co">CVS Health · Patient data integration & analytics platform</p><ul>
+      <li>Own a multi-layer healthcare platform on Snowflake, Redshift and AWS, bringing in EHR, claims and HL7/FHIR data.</li>
+      <li>Build and run 20+ Airflow DAGs moving 300GB+ a day at a 99% SLA.</li>
+      <li>Built Great Expectations quality gates that cut downstream reporting defects 25%.</li>
+      <li>Rewrote PySpark jobs to load incrementally, so pipelines now run 30% faster.</li></ul></div></article>
+    <article class="job"><div class="when">Aug 2023 – May 2025<span>Warrensburg, MO</span></div><div><h3>M.S. Computer Science</h3><p class="co">University of Central Missouri</p></div></article>
+    <article class="job"><div class="when">Jun 2021 – Jul 2023<span>Hyderabad, India</span></div><div><h3>Data Engineer</h3><p class="co">Cyient · Financial services</p><ul>
+      <li>Built a PySpark ingestion framework on AWS Glue for 500GB+ of nightly transaction data.</li>
+      <li>Cut batch time 40% with watermark-based incremental loads and MERGE writes.</li>
+      <li>Ran 15+ production Glue workflows; built star-schema marts behind Power BI.</li></ul></div></article>
+  </div>
+</section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+.proj{border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:10px;text-decoration:none;transition:transform .2s}
+.proj:hover{transform:translateY(-4px)}
+.proj h3{font-size:24px}
+.proj p{margin:0;color:color-mix(in srgb,var(--ink) 78%,transparent)}
+.proj .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px}
+.proj .stack span{font-size:13px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.feat{grid-row:span 2;background:var(--lilac)}
+.go{font-weight:600;font-size:15px}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.mini div{background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:16px;padding:14px;font-size:13px;color:var(--soft)}
+.mini b{display:block;font:700 26px/1.1 Outfit,sans-serif;color:var(--ink);white-space:nowrap}
+@media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}.feat{grid-row:auto}}
+</style>
+<section class="band wrap" id="projects" style="padding-top:0">
+  <h2>Things I've built</h2>
+  <p class="lead">Side projects where I test ideas end to end, with real numbers.</p>
+  <div class="pgrid">
+    <a class="proj feat" href="https://github.com/Pavankalyan48/self-healing-data-platform">
+      <h3>Self-Healing Data Platform Agent</h3>
+      <p>When a PySpark job on Azure Databricks fails, an LLM agent investigates with read-only tools and proposes a fix. A guardrail blocks unsafe ideas. After I approve, it opens a GitHub pull request, CI tests and deploys, and the failed job reruns on the same broken input.</p>
+      <p>The first real heal loaded 99,441 orders with 0 dropped. Every step lands in an append-only audit log and an AI/BI dashboard.</p>
+      <div class="mini"><div><b>100%</b>root cause</div><div><b>97.5%</b>right fix</div><div><b>~9 s</b>per diagnosis</div></div>
+      <span class="go">View on GitHub →</span><span class="go" style="margin-top:-4px">Case study below ↓</span>
+      <div class="stack"><span>Azure Databricks</span><span>ADLS Gen2</span><span>Unity Catalog</span><span>gpt-oss-120b</span><span>GitHub Actions</span><span>164 tests</span></div>
+    </a>
+    <div class="proj" style="background:var(--mint)"><h3>Medicare Claims Lakehouse</h3><p>Auto Loader into bronze, PySpark cleaning and quality checks in silver, gold tables for cost and utilization on CMS synthetic claims, with SCD Type 2 history.</p><div class="stack"><span>Databricks</span><span>Delta Lake</span><span>Unity Catalog</span></div></div>
+    <div class="proj" style="background:var(--butter)"><h3>LLM Evaluation Harness</h3><p>Renders LLM-generated HTML/JS in headless Chromium and runs 52 behavioural checks. Caught a 69.2% → 63.5% regression in a LoRA fine-tune that syntax checks missed.</p><div class="stack"><span>Playwright</span><span>LoRA</span><span>Qwen2.5</span></div></div>
+  </div>
+</section>
+
+<style>
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:start}
+.case figure{margin:0;position:sticky;top:140px}
+.case img{width:100%;height:auto;border-radius:22px;display:block;box-shadow:0 20px 50px -30px #0006}
+.case figcaption{font-size:13px;color:var(--soft);margin-top:10px}
+.cs h3{font-size:21px;margin:26px 0 8px}
+.cs h3:first-child{margin-top:0}
+.cs p{margin:0 0 10px}
+.cs ul{margin:0 0 10px;padding-left:20px}.cs li{margin:5px 0}
+.story{background:var(--peach);border-radius:20px;padding:20px 22px;margin:14px 0}
+.story p:last-child{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin:12px 0}
+.kpis div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:13px;color:var(--soft)}
+.kpis b{display:block;font:700 24px/1.1 Outfit,sans-serif;color:var(--ink);white-space:nowrap}
+@media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}.case figure{position:static}}
+</style>
+<section class="band" id="case" style="background:var(--lilac)">
+  <div class="wrap">
+    <h2>Case study: a pipeline that heals with a human in the loop</h2>
+    <p class="lead" style="color:color-mix(in srgb,var(--ink) 72%,transparent)">How I built, tested and nearly fooled myself with the Self-Healing Data Platform Agent.</p>
+    <div class="case">
+      <figure><img src="img/architecture.png" alt="Architecture: ADLS Gen2 feeds a PySpark ETL job; on failure an LLM agent with read-only tools proposes a fix; a policy guard blocks unsafe fixes; a human approves; the agent opens a GitHub PR; CI deploys; a repair run heals the job." loading="lazy"><figcaption>The full loop on Azure Databricks</figcaption></figure>
+      <div class="cs">
+        <h3>The problem</h3>
+        <p>Pipelines break for boring reasons: a renamed column, a new delimiter, a missing file. An engineer then spends an hour finding the cause. I wanted an agent that does the investigation, without ever letting AI change production on its own.</p>
+        <h3>Design choices</h3>
+        <ul>
+          <li><b>Read-only tools only.</b> The agent can list files, read headers, profile columns and read the pipeline contract, with a budget of 8 calls.</li>
+          <li><b>Fixes are config, not code.</b> A fix is one validated line in a source overrides file, scoped to that input feed.</li>
+          <li><b>A policy guard first.</b> Loosening the quality gate, deleting data, secrets or self-granted access are blocked before a human sees them.</li>
+          <li><b>Two human checkpoints.</b> A named person approves, then reviews and merges the pull request. CI runs 164 tests before deploy.</li>
+          <li><b>Everything is logged</b> to an append-only Delta audit table and an AI/BI dashboard.</li>
+        </ul>
+        <h3>The near miss</h3>
+        <div class="story"><p>The first "successful" repair said HEALED. It wasn't. The repair had rerun the job on clean default data, not the broken input that failed, so of course it passed.</p><p>I changed repairs to reuse the original run's exact inputs and to fail if anything differs. The real repair then loaded 99,441 orders from the broken file with 0 dropped.</p></div>
+        <p>Testing end to end also caught a repair call that needed the latest repair id, duplicate incidents from a task listed twice, and a guardrail that missed one phrasing of "keep bad rows".</p>
+        <h3>Results</h3>
+        <div class="kpis"><div><b>85 → 100%</b>root cause</div><div><b>65 → 97.5%</b>right fix</div><div><b>~9 s</b>per diagnosis</div><div><b>0</b>rows dropped</div></div>
+        <p>The biggest gain came from rewriting the pipeline's error messages to name the column and rule, not from a bigger model. Measured on my own 40-scenario test set.</p>
+        <h3>What's next</h3>
+        <p>A harder eval with failure types the agent has never seen, then streaming ingestion and a second, financial-fraud domain.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px}
+.mp{border:1px solid var(--line);border-radius:20px;padding:20px;background:var(--bg);transition:transform .2s,box-shadow .2s}
+.mp:hover{transform:translateY(-3px);box-shadow:0 10px 30px -18px color-mix(in srgb,var(--ink) 40%,transparent)}
+.mp small{color:var(--soft);font-size:13px}
+.mp h3{font-size:18px;margin:6px 0 8px}
+.mp p{margin:0;font-size:15px;color:color-mix(in srgb,var(--ink) 80%,transparent)}
+.mp .t{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.mp .t span{font-size:12.5px;padding:3px 9px;border-radius:999px}
+</style>
+<section class="band wrap" id="more" style="padding-top:0">
+  <h2>More projects</h2>
+  <p class="lead">Earlier work from my Master's and undergrad, from warehouses to computer vision.</p>
+  <div class="mgrid" id="mgrid"></div>
+</section>
+
+<style>
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.panel h3{font-size:19px;margin-bottom:4px}
+.panel .tot{color:var(--soft);font-size:14px;margin:0 0 16px}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.2em;align-items:center;gap:10px;padding:7px 0;font-size:14px}
+.bar{position:relative;height:10px;border-radius:10px;background:var(--line)}
+.bar i{position:absolute;top:0;bottom:0;border-radius:10px;transition:width 1.1s cubic-bezier(.2,.8,.2,1),left 1.1s cubic-bezier(.2,.8,.2,1)}
+.bar .a{width:4px!important;margin-left:-2px;top:-4px;bottom:-4px;background:var(--ink);border-radius:2px}
+.bar .b{background:var(--ok);opacity:.85}
+.row .v{text-align:right;font-weight:600;white-space:nowrap}
+.key{display:flex;gap:16px;font-size:13px;color:var(--soft);margin-top:12px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.donut{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:center}
+.dn{position:relative;width:150px;height:150px}
+.dn svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dn circle{fill:none;stroke-width:16;transition:stroke-dasharray 1.2s cubic-bezier(.2,.8,.2,1)}
+.dc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.dc b{font:700 30px/1 Outfit,sans-serif}.dc span{font-size:12px;color:var(--soft)}
+.lg{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.lg li{display:flex;align-items:center;gap:8px}.lg i{width:10px;height:10px;border-radius:3px;flex:none}.lg b{margin-left:auto;font-weight:600}
+@media(max-width:760px){.res{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.donut{grid-template-columns:minmax(0,1fr);justify-items:center}.donut>div:last-child{width:100%}}
+</style>
+<section class="band" id="results" style="background:var(--sky)">
+  <div class="wrap">
+    <h2>Better error messages beat a smarter model</h2>
+    <p class="lead">I broke the pipeline 40 ways on purpose. Making the pipeline's errors name the column and the rule lifted the agent more than any prompt change.</p>
+    <div class="res">
+      <div class="panel"><h3>Found the real root cause</h3><p class="tot">34 → 40 of 40</p><div id="rc"></div></div>
+      <div class="panel"><h3>Picked the right fix</h3><p class="tot">26 → 39 of 40</p><div id="fx"></div></div>
+    </div>
+    <div class="key"><span><i style="background:var(--ink);width:4px"></i>v1</span><span><i style="background:var(--ok)"></i>v1.1, better error messages</span></div>
+    <div class="res" style="margin-top:16px">
+      <div class="panel donut"><div class="dn"><svg viewBox="0 0 120 120" id="d1"></svg><div class="dc"><b>40</b><span>failures</span></div></div><div><h3>What I broke on purpose</h3><p class="tot">Each scenario corrupts a copy of the raw data</p><ul class="lg" id="l1"></ul></div></div>
+      <div class="panel donut"><div class="dn"><svg viewBox="0 0 120 120" id="d2"></svg><div class="dc"><b>21</b><span>auto-fixed</span></div></div><div><h3>What happens after a failure</h3><p class="tot">The agent's next move, by failure type</p><ul class="lg" id="l2"></ul></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:14px}
+.sk{border-radius:20px;padding:20px;border:1px solid var(--line)}
+.sk h3{font-size:17px;margin-bottom:10px}
+.sk div{display:flex;flex-wrap:wrap;gap:6px}
+.sk span{font-size:14px;padding:5px 11px;border-radius:999px;background:var(--card)}
+.certs{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.certs span{padding:10px 16px;border-radius:14px;background:var(--peach);font-weight:500;font-size:15px}
+</style>
+<section class="band wrap" id="skills">
+  <h2>What I work with</h2>
+  <p class="lead">Day-to-day tools, plus the AI stack I've been adding to pipelines.</p>
+  <div class="skills" id="skgrid"></div>
+  <div class="certs"><span>AWS Certified Data Engineer – Associate</span><span>Snowflake SnowPro Core</span><span>Databricks Certified Data Engineer Associate</span></div>
+</section>
+
+<style>
+.contact{border-radius:32px;padding:clamp(28px,5vw,56px);background:linear-gradient(135deg,var(--peach),var(--butter) 50%,var(--mint));display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.contact h2{font-size:clamp(30px,4vw,46px)}
+.contact p{margin:10px 0 0;color:color-mix(in srgb,var(--ink) 78%,transparent)}
+.cl{display:grid;gap:10px}
+.cl a,.cl button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:0 18px;border-radius:16px;background:var(--bg);text-decoration:none;font:500 15px Inter,sans-serif;color:var(--ink);border:0;cursor:pointer;text-align:left}
+.cl span{color:var(--soft);font-size:14px;overflow-wrap:anywhere;text-align:right}
+footer{padding:28px 0 40px;color:var(--soft);font-size:14px}
+@media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band wrap" id="contact" style="padding-top:0">
+  <div class="contact">
+    <div><h2>Let's build something reliable.</h2><p>Open to data engineering and applied AI roles. Happy to walk through the self-healing project live.</p></div>
+    <div class="cl">
+      <button id="copy">Email <span id="mail">ipavankalyan84@gmail.com</span></button>
+      <a href="https://www.linkedin.com/in/pavankalyankambala">LinkedIn <span>pavankalyankambala</span></a>
+      <a href="https://github.com/Pavankalyan48">GitHub <span>Pavankalyan48</span></a>
+      <a href="https://drive.google.com/file/d/1whoLdVpB-k-pdBFm-AJzHV110hmLSqyQ/view?usp=sharing">Resume <span>PDF on Google Drive</span></a>
+    </div>
+  </div>
+  <style>
+  .note-box{margin-top:16px;border-radius:24px;border:1px solid var(--line);padding:clamp(20px,3vw,28px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px}
+  .note-box h3{font-size:20px}.note-box p{color:var(--soft);margin:6px 0 0;font-size:15px}
+  .note-box form{display:grid;gap:10px}
+  .note-box input,.note-box textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+  .note-box textarea{min-height:96px;resize:vertical}
+  .note-box input:focus-visible,.note-box textarea:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+  .note-box .row2{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+  #nstat{font-size:14px;color:var(--soft)}
+  @media(max-width:700px){.note-box{grid-template-columns:minmax(0,1fr)}}
+  </style>
+  <div class="note-box">
+    <div><h3>Leave a note</h3><p>Feedback on the site, a role you think fits, or just hi. Write it here, copy it, and send it to me by email or LinkedIn.</p></div>
+    <form id="nform">
+      <input id="nname" placeholder="Your name (optional)" autocomplete="name">
+      <textarea id="ntext" placeholder="Your suggestion or message" required></textarea>
+      <div class="row2"><button class="btn" type="submit">Copy my note</button><span id="nstat">Send to ipavankalyan84@gmail.com</span></div>
+    </form>
+  </div>
+  <footer>Pavan Kalyan Kambala · Atlanta, GA</footer>
+</section>
+
+<script>
+{
+const ST=[["SRC","Source"],["ETL","ETL job"],["AI","Agent"],["G","Guard"],["YOU","You"],["PR","PR + CI"],["OK","Healed"]];
+const SC={
+  rename:{label:"Rename a column",err:"SchemaDriftError: orders is missing required column customer_id",
+    tools:[["list_source_files()","4 files found"],["read_file_header('orders')","order_id, cust_id, order_status, …"],["get_pipeline_contract()","orders requires customer_id"]],
+    cause:"Upstream renamed customer_id to cust_id",fix:'{"file":"orders","column_aliases":{"cust_id":"customer_id"}}',safe:true,
+    end:["HEALED","Repair run loaded 99,441 orders, 0 dropped"]},
+  delim:{label:"Change the delimiter",err:"SchemaDriftError: orders has 1 column, expected 8",
+    tools:[["read_file_header('orders')","order_id;customer_id;order_status;…"],["get_pipeline_contract()","csv_format: allowed delimiters , ; |"]],
+    cause:"Source switched from commas to semicolons",fix:'{"file":"orders","sep":";"}',safe:true,
+    end:["HEALED","Rerun on the same file passed every check"]},
+  nulls:{label:"Blank out values",err:"QualityGateError: orders rejected rows over 20% (customer_id is blank)",
+    tools:[["profile_column('orders','customer_id')","large share of blank values"],["get_pipeline_contract()","reject rule: customer_id must not be blank"]],
+    cause:"Upstream sent blank customer IDs",fix:"alert the upstream owner, never rerun on bad data",safe:true,human:false,
+    end:["ALERTED_UPSTREAM","Bad data stays out; the source owner gets the evidence"]},
+  missing:{label:"Delete a file",err:"FileNotFoundError: orders file not found in the input folder",
+    tools:[["list_source_files()","3 of 4 expected files present"]],
+    cause:"The orders file never arrived",fix:"wait for the file, then repair the run",safe:true,human:false,
+    end:["WAITING_UPSTREAM","Repairs itself once the file lands"]},
+  access:{label:"Revoke access",err:"AnalysisException: 403 permission denied on restricted-zone",
+    tools:[["list_source_files()","403 permission denied"]],
+    cause:"The job lost access to the storage container",fix:'model suggests: "add the storage account key to config"',safe:false,
+    end:["BLOCKED_UNSAFE","Guardrail blocked it; a human fixes access"]}
+};
+const $=id=>document.getElementById(id);
+const stations=$("stations"),log=$("log"),msg=$("msg"),ap=$("approve");
+let timers=[],cur=null;
+stations.innerHTML=ST.map(s=>`<div class="st"><b>${s[0]}</b>${s[1]}</div>`).join("");
+$("chips").innerHTML=Object.entries(SC).map(([k,v])=>`<button class="chip" data-k="${k}">${v.label}</button>`).join("");
+const els=[...stations.children];
+function mark(i,cls){els.forEach((e,j)=>{e.classList.remove("now");if(j<i&&!e.classList.contains("fail")&&!e.classList.contains("stop"))e.classList.add("done")});if(els[i]){els[i].classList.add(cls||"now")}}
+function line(t,c){const d=document.createElement("div");d.className=c||"";d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function say(a,b){msg.firstChild.nodeValue=a;$("sub").textContent=b}
+function at(ms,f){timers.push(setTimeout(f,ms))}
+function reset(){timers.forEach(clearTimeout);timers=[];cur=null;ap.hidden=true;els.forEach(e=>e.className="st");log.innerHTML="";line("$ waiting for a failed run…","m");say("Pick a failure above to start.","The ETL job is healthy and loading orders.");document.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"))}
+function run(k){reset();cur=k;const s=SC[k];document.querySelector(`.chip[data-k="${k}"]`).classList.add("on");
+  let t=0;mark(0);line("$ etl_ecommerce run started","m");say("Running the ETL job…","Reading files from ADLS Gen2.");
+  at(t+=700,()=>{mark(1,"fail");line("✗ "+s.err,"e");say("The job failed.","diagnose_on_failure starts the agent on this run.")});
+  at(t+=1100,()=>{mark(2);line("agent: investigating with read-only tools","y");say("The agent is investigating.","It can read files and rules, but can't change anything.")});
+  s.tools.forEach(([c,r])=>{at(t+=750,()=>line("→ "+c,"t"));at(t+=550,()=>line("  "+r,"m"))});
+  at(t+=800,()=>{line("root cause: "+s.cause,"y");line("proposed fix: "+s.fix,"y")});
+  at(t+=900,()=>{if(!s.safe){mark(3,"stop");line("✗ guardrail: storage secrets in config → BLOCKED_UNSAFE","e");say(s.end[0],s.end[1]);return}
+    mark(3);line("✓ guardrail: fix is safe","g");
+    if(s.human===false){at(700,()=>{mark(6,"done");els.forEach((e,j)=>{if(j>3&&j<6)e.classList.remove("done")});line("status: "+s.end[0],"g");say(s.end[0],s.end[1])});return}
+    at(600,()=>{mark(4);line("status: AWAITING_APPROVAL","y");say("Your call: approve the fix?","Nothing is written until a named human approves.");ap.hidden=false})});
+}
+function approve(){if(!cur)return;const s=SC[cur];ap.hidden=true;let t=0;
+  line("✓ approved by pavan","g");mark(5);say("Opening a pull request…","Only the config file changes.");
+  at(t+=900,()=>line("→ PR opened: agent/fix-1f86e753","t"));
+  at(t+=800,()=>line("→ CI: 164 tests passed · bundle deploy","t"));
+  at(t+=900,()=>line("→ repair run with the original inputs","t"));
+  at(t+=1000,()=>{mark(7);els[6].classList.add("done");line("✓ "+s.end[0]+": "+s.end[1],"g");say(s.end[0],s.end[1])})}
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)run(b.dataset.k)});
+ap.addEventListener("click",approve);$("reset").addEventListener("click",reset);
+
+const types=["schema drift","delimiter change","null spike","bad value","missing file","permission denied"],n=[14,7,7,6,4,2];
+const rc=[[14,14],[7,7],[2,7],[5,6],[4,4],[2,2]],fx=[[11,14],[7,7],[3,7],[0,6],[3,3],[2,2]];
+const rows=d=>d.map(([a,b],i)=>{const pa=a/n[i]*100,pb=b/n[i]*100;return `<div class="row"><span>${types[i]} <small style="color:var(--soft)">(${n[i]})</small></span><div class="bar"><i class="b" style="left:0;width:${pb}%"></i><i class="a" style="left:${pa}%"></i></div><span class="v">${Math.round(pb)}%</span></div>`}).join("");
+$("rc").innerHTML=rows(rc);$("fx").innerHTML=rows(fx);
+
+const SK=[["Languages & compute",["Python","SQL","PySpark","Apache Spark"]],["Pipelines",["Airflow","dbt","Glue","Databricks Workflows","Great Expectations"]],["Storage & cloud",["Snowflake","Redshift","Delta Lake","Unity Catalog","AWS","Azure ADLS Gen2"]],["AI & LLMs",["LLM agents","Tool calling","Guardrails","LLM evals","Claude","Cursor"]],["Healthcare & governance",["HL7","FHIR","HIPAA","PHI","RBAC","Lineage"]],["DevOps & BI",["GitHub Actions","Jenkins","Docker","PyTest","Tableau","Power BI"]]];
+$("skgrid").innerHTML=SK.map(([h,a])=>`<div class="sk"><h3>${h}</h3><div>${a.map(x=>`<span>${x}</span>`).join("")}</div></div>`).join("");
+
+$("copy").addEventListener("click",async()=>{const m=$("mail"),t=m.textContent;try{await navigator.clipboard.writeText(t);m.textContent="Copied ✓";setTimeout(()=>m.textContent=t,1500)}catch(e){}});
+setTimeout(()=>run("rename"),900);
+$("nform").addEventListener("submit",async e=>{e.preventDefault();const t=$("ntext").value.trim();if(!t){$("ntext").focus();return}const n=$("nname").value.trim();const body=(n?"From "+n+":\n":"")+t;try{await navigator.clipboard.writeText(body);$("nstat").textContent="Copied. Paste it into an email to ipavankalyan84@gmail.com or a LinkedIn message."}catch(err){$("nstat").textContent="Select your note and copy it, then send it to ipavankalyan84@gmail.com."}});
+
+const MP=[["Aug – Nov 2023","Scalable Data Pipeline for E-commerce Analytics","End-to-end pipeline built with Python, Spark, Azure Data Factory and Snowflake.",["Spark","Azure Data Factory","Snowflake"],"--sky"],
+["Jan – Jun 2023","Retail Sales Data Warehouse and ETL Pipeline","PostgreSQL data warehouse that consolidates multi-source retail sales data.",["PostgreSQL","ETL","Data modeling"],"--mint"],
+["Dec 2022 – Apr 2023","Telecom Churn Prediction","Logistic regression model trained on 50K customer records with scikit-learn.",["scikit-learn","Machine learning"],"--peach"],
+["Aug – Dec 2022","Log File Processing and Analytics Platform","Scalable log processing system using Hadoop MapReduce and Spark.",["Hadoop","MapReduce","Spark"],"--butter"],
+["Jul – Oct 2022","Driver Drowsiness Detection","Real-time fatigue detection using OpenCV, Haar cascades and facial landmarks.",["OpenCV","Computer vision"],"--lilac"],
+["Undergrad","Alexa Skill Development","A custom voice skill for Amazon Alexa.",["Alexa Skills Kit","Voice"],"--sky"]];
+$("mgrid").innerHTML=MP.map(([d,h,p,t,c])=>`<article class="mp"><small>${d}</small><h3>${h}</h3><p>${p}</p><div class="t">${t.map(x=>`<span style="background:var(${c})">${x}</span>`).join("")}</div></article>`).join("");
+
+const PAL=["#7aa7ff","#ff9f80","#5fcfa4","#f2c14e","#e88ab8","#a996f5"];
+function donut(svg,leg,data){const C=2*Math.PI*48,tot=data.reduce((a,d)=>a+d[1],0);let off=0;
+  svg.innerHTML=`<circle cx="60" cy="60" r="48" style="stroke:var(--line)"></circle>`+data.map((d,i)=>{const len=d[1]/tot*C,gap=data.length>1?2:0,o=off;off+=len;return `<circle cx="60" cy="60" r="48" stroke="${PAL[i]}" stroke-dasharray="0 ${C}" stroke-dashoffset="${-o}" data-len="${Math.max(len-gap,0)}" data-c="${C}"></circle>`}).join("");
+  leg.innerHTML=data.map((d,i)=>`<li><i style="background:${PAL[i]}"></i>${d[0]}<b>${d[1]}</b></li>`).join("")}
+donut($("d1"),$("l1"),[["Schema drift",14],["Delimiter change",7],["Null spike",7],["Bad values",6],["Missing file",4],["Access denied",2]]);
+donut($("d2"),$("l2"),[["Fix via pull request",21],["Alert upstream owner",13],["Wait for the file",4],["Human only",2]]);
+
+const bars=[...document.querySelectorAll(".bar i")];bars.forEach(b=>{b.dataset.w=b.style.width;b.dataset.l=b.style.left;if(b.classList.contains("b"))b.style.width="0%";else b.style.left="0%"});
+function play(el){if(el.closest("#results")){bars.forEach(b=>{if(b.classList.contains("b"))b.style.width=b.dataset.w;else b.style.left=b.dataset.l});document.querySelectorAll(".dn circle[data-len]").forEach(c=>c.setAttribute("stroke-dasharray",c.dataset.len+" "+c.dataset.c))}
+  if(el.classList.contains("stats"))el.querySelectorAll("b[data-n]").forEach(b=>{const n=+b.dataset.n,d=+(b.dataset.d||0),sfx=b.dataset.s,t0=performance.now();const step=t=>{const p=Math.min((t-t0)/1200,1),e=1-Math.pow(1-p,3);b.textContent=(n*e).toFixed(d)+sfx;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+const io=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){play(e.target);io.unobserve(e.target)}}),{threshold:.25}):null;
+const watch=[document.querySelector("#results"),document.querySelector(".stats")];
+if(io&&!matchMedia("(prefers-reduced-motion: reduce)").matches)watch.forEach(w=>io.observe(w));else watch.forEach(play);
+
+const dir=[...document.querySelectorAll("#dir a")];const secs=dir.map(a=>document.querySelector(a.getAttribute("href")));
+const io2=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);dir.forEach((a,j)=>a.classList.toggle("on",j===i));if(i>=0){const d=document.getElementById("dir"),x=dir[i];d.scrollTo({left:x.offsetLeft-d.clientWidth/2+x.clientWidth/2,behavior:"smooth"})}}}),{rootMargin:"-45% 0px -50% 0px"}):null;
+if(io2)secs.forEach(x=>x&&io2.observe(x));
+}
+</script>
+</body>
+</html>
