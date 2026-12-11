@@ -396,18 +396,18 @@ const rc=[[14,14],[7,7],[2,7],[5,6],[4,4],[2,2]],fx=[[11,14],[7,7],[3,7],[0,6],[
 const rows=d=>d.map(([a,b],i)=>{const pa=a/n[i]*100,pb=b/n[i]*100;return `<div class="row"><span>${types[i]} <small style="color:var(--soft)">(${n[i]})</small></span><div class="bar"><i class="b" style="left:0;width:${pb}%"></i><i class="a" style="left:${pa}%"></i></div><span class="v">${Math.round(pb)}%</span></div>`}).join("");
 $("rc").innerHTML=rows(rc);$("fx").innerHTML=rows(fx);
 
-const SK=[["Languages & compute",["Python","SQL","PySpark","Apache Spark"]],["Pipelines",["Airflow","dbt","Glue","Databricks Workflows","Great Expectations"]],["Storage & cloud",["Snowflake","Redshift","Delta Lake","Unity Catalog","AWS","Azure ADLS Gen2"]],["AI & LLMs",["LLM agents","Tool calling","Guardrails","LLM evals","Claude","Cursor"]],["Healthcare & governance",["HL7","FHIR","HIPAA","PHI","RBAC","Lineage"]],["DevOps & BI",["GitHub Actions","Jenkins","Docker","PyTest","Tableau","Power BI"]]];
+const SK=[["Languages & compute",["Python","SQL","T-SQL","PySpark","Apache Spark","Pandas"]],["Pipelines",["Airflow","dbt","Glue","Databricks Workflows","Great Expectations"]],["Storage & cloud",["Snowflake","Redshift","Delta Lake","Unity Catalog","AWS","Azure ADLS Gen2"]],["AI & ML",["LLM agents","Tool calling","Guardrails","LLM evals","scikit-learn","Machine learning","Claude","Cursor"]],["Healthcare & governance",["HL7","FHIR","HIPAA","PHI","RBAC","Lineage"]],["DevOps & BI",["GitHub Actions","Jenkins","Docker","PyTest","Tableau","Power BI"]]];
 $("skgrid").innerHTML=SK.map(([h,a])=>`<div class="sk"><h3>${h}</h3><div>${a.map(x=>`<span>${x}</span>`).join("")}</div></div>`).join("");
 
 $("copy").addEventListener("click",async()=>{const m=$("mail"),t=m.textContent;try{await navigator.clipboard.writeText(t);m.textContent="Copied ✓";setTimeout(()=>m.textContent=t,1500)}catch(e){}});
 setTimeout(()=>run("rename"),900);
 
-const MP=[["Aug – Nov 2023","Scalable Data Pipeline for E-commerce Analytics","End-to-end pipeline built with Python, Spark, Azure Data Factory and Snowflake.",["Spark","Azure Data Factory","Snowflake"],"--sky"],
-["Jan – Jun 2023","Retail Sales Data Warehouse and ETL Pipeline","PostgreSQL data warehouse that consolidates multi-source retail sales data.",["PostgreSQL","ETL","Data modeling"],"--mint"],
-["Dec 2022 – Apr 2023","Telecom Churn Prediction","Logistic regression model trained on 50K customer records with scikit-learn.",["scikit-learn","Machine learning"],"--peach"],
-["Aug – Dec 2022","Log File Processing and Analytics Platform","Scalable log processing system using Hadoop MapReduce and Spark.",["Hadoop","MapReduce","Spark"],"--butter"],
-["Jul – Oct 2022","Driver Drowsiness Detection","Real-time fatigue detection using OpenCV, Haar cascades and facial landmarks.",["OpenCV","Computer vision"],"--lilac"],
-["Undergrad","Alexa Skill Development","A custom voice skill for Amazon Alexa.",["Alexa Skills Kit","Voice"],"--sky"]];
+const MP=[["Aug – Nov 2023","Scalable Data Pipeline for E-commerce Analytics","End-to-end pipeline built with Python, Spark, Azure Data Factory and Snowflake.",["Python","SQL","Spark","PySpark","Azure Data Factory","Snowflake","ETL","Data modeling"],"--sky"],
+["Jan – Jun 2023","Retail Sales Data Warehouse and ETL Pipeline","PostgreSQL data warehouse that consolidates multi-source retail sales data.",["SQL","PostgreSQL","Python","ETL","Star schema","Data warehousing","Data modeling"],"--mint"],
+["Dec 2022 – Apr 2023","Telecom Churn Prediction","Logistic regression model trained on 50K customer records with scikit-learn.",["Python","Pandas","NumPy","scikit-learn","Logistic regression","Machine learning","Feature engineering"],"--peach"],
+["Aug – Dec 2022","Log File Processing and Analytics Platform","Scalable log processing system using Hadoop MapReduce and Spark.",["Hadoop","MapReduce","HDFS","Spark","Python","Big data","ETL"],"--butter"],
+["Jul – Oct 2022","Driver Drowsiness Detection","Real-time fatigue detection using OpenCV, Haar cascades and facial landmarks.",["Python","OpenCV","Haar cascades","Facial landmarks","Computer vision","Image analysis","Machine learning"],"--lilac"],
+["Undergrad","Alexa Skill Development","A custom voice skill for Amazon Alexa.",["Alexa Skills Kit","AWS Lambda","Python","Voice UI"],"--sky"]];
 $("mgrid").innerHTML=MP.map(([d,h,p,t,c])=>`<article class="mp"><small>${d}</small><h3>${h}</h3><p>${p}</p><div class="t">${t.map(x=>`<span style="background:var(${c})">${x}</span>`).join("")}</div></article>`).join("");
 
 const PAL=["#7aa7ff","#ff9f80","#5fcfa4","#f2c14e","#e88ab8","#a996f5"];
